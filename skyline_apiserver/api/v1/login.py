@@ -212,7 +212,7 @@ async def login(
 
 @router.get(
         "/config",
-        description="User default Domain",
+        description="Public console settings: default domain and interface_env.",
         responses={
             200: {"model": schemas.UserDefaultDomain},
         },
@@ -221,7 +221,10 @@ async def login(
         response_description="OK",
 )
 async def get_domain_config(request: Request) -> schemas.UserDefaultDomain:
-    return schemas.UserDefaultDomain(default_domain=CONF.openstack.default_domain)
+    return schemas.UserDefaultDomain(
+        default_domain=CONF.openstack.default_domain,
+        interface_env=CONF.default.interface_env,
+    )
 
 @router.get(
     "/sso",

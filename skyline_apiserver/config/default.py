@@ -139,6 +139,16 @@ policy_file_path = Opt(
     default="/etc/skyline/policy",
 )
 
+interface_env = Opt(
+    name="interface_env",
+    description=(
+        "Console branding (favicon, navigation logo, login picture), for example C06."
+        " Empty or unknown to the console: the built-in branding"
+    ),
+    schema=StrictStr,
+    default="",
+)
+
 
 GROUP_NAME = __name__.split(".")[-1]
 ALL_OPTS = (
@@ -159,6 +169,7 @@ ALL_OPTS = (
     prometheus_basic_auth_password,
     policy_file_suffix,
     policy_file_path,
+    interface_env,
 )
 
 __all__ = ("GROUP_NAME", "ALL_OPTS")

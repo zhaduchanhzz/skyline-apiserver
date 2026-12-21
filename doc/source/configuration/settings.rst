@@ -16,6 +16,7 @@ file ``skyline.yaml.sample`` in ``etc`` directory.
       cors_allow_origins: []
       database_url: sqlite:////tmp/skyline.db
       debug: false
+      interface_env: ''
       log_dir: ./log
       log_file: skyline.log
       policy_file_path: /etc/skyline/policy
